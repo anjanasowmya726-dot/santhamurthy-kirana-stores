@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Santhamurthy Kirana Stores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff8e7; --surface:#ffffff; --ink:#2b1b12; --muted:#6b5445;
+  --red:#e63946; --orange:#ff8c1a; --yellow:#ffc928; --green:#2a9d4a; --teal:#12a4a4; --pink:#f2528d;
+  --shadow:0 6px 0 rgba(43,27,18,.9);
+  --line:#2b1b12;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1d1410;--surface:#2c1f18;--ink:#fff3dc;--muted:#d2bda6;--line:#ffc928;--shadow:0 6px 0 rgba(255,201,40,.85)}
+}
+:root[data-theme="dark"]{--bg:#1d1410;--surface:#2c1f18;--ink:#fff3dc;--muted:#d2bda6;--line:#ffc928;--shadow:0 6px 0 rgba(255,201,40,.85)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,Arial,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:'Baloo 2','Trebuchet MS',sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.strip{height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 60px,var(--yellow) 60px 120px,var(--green) 120px 180px,var(--teal) 180px 240px,var(--pink) 240px 300px)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:3px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.3rem;text-decoration:none;display:flex;gap:8px;align-items:center}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;padding:6px 12px;border-radius:99px;border:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--line);background:var(--yellow);color:#2b1b12;outline:none}
+.hero{background:linear-gradient(135deg,var(--orange),var(--red) 55%,var(--pink));color:#fff;padding:54px 0 70px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800;text-shadow:3px 3px 0 rgba(0,0,0,.25)}
+.hero p{font-size:1.15rem;max-width:520px;margin:14px 0 22px}
+.hero .emoji{position:absolute;right:-10px;top:20px;font-size:clamp(5rem,22vw,11rem);opacity:.9;transform:rotate(-8deg)}
+.btn{display:inline-block;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1.05rem;padding:10px 22px;border-radius:14px;border:3px solid #2b1b12;background:var(--yellow);color:#2b1b12;text-decoration:none;box-shadow:0 5px 0 #2b1b12;cursor:pointer}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #2b1b12}
+.btn.green{background:#3ccf64}
+section{padding:52px 0}
+.title{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 24px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.cat{border:3px solid var(--line);border-radius:18px;padding:18px 10px;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1.1rem;box-shadow:var(--shadow);color:#2b1b12;cursor:pointer;background:var(--c)}
+.cat span{display:block;font-size:2.4rem}
+.cat.active{outline:4px dashed var(--ink);outline-offset:3px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tools input{flex:1 1 220px;padding:11px 16px;border-radius:14px;border:3px solid var(--line);font:inherit;background:var(--surface);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{background:var(--surface);border:3px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.card .pic{font-size:3.4rem;text-align:center;padding:16px;background:var(--c)}
+.card .body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:1.15rem}
+.tag{align-self:flex-start;font-size:.75rem;font-weight:700;background:var(--green);color:#fff;border-radius:99px;padding:1px 10px}
+.price{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.3rem;color:var(--red)}
+.card .btn{margin-top:auto;font-size:.95rem;padding:7px 12px;text-align:center}
+.offers{background:var(--teal);color:#fff;border-block:4px solid var(--line)}
+.offers .grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.offer{background:var(--yellow);color:#2b1b12;border:3px solid #2b1b12;border-radius:18px;padding:18px;box-shadow:0 6px 0 #2b1b12}
+.offer:nth-child(2){background:#ffb3cf}.offer:nth-child(3){background:#b9f0c4}
+.offer b{font-family:'Baloo 2',sans-serif;font-size:1.6rem;display:block}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.why div{border:3px solid var(--line);border-radius:18px;padding:16px;background:var(--surface)}
+.why .i{font-size:2rem}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.box{border:3px solid var(--line);border-radius:18px;padding:20px;background:var(--surface);box-shadow:var(--shadow)}
+footer{background:#2b1b12;color:#fff3dc;text-align:center;padding:22px 12px}
+#cart{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--green);color:#fff;border:3px solid #2b1b12;border-radius:99px;padding:10px 18px;font-family:'Baloo 2',sans-serif;font-weight:700;cursor:pointer;box-shadow:0 5px 0 #2b1b12}
+#panel{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:30;width:min(340px,calc(100vw - 28px));max-height:60vh;overflow:auto;background:var(--surface);border:3px solid var(--line);border-radius:18px;padding:16px;display:none;box-shadow:var(--shadow)}
+#panel.open{display:block}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--muted)}
+.row button{border:2px solid var(--line);background:var(--yellow);border-radius:8px;cursor:pointer;font-weight:700}
+.hsearch{flex:1 1 240px;max-width:420px;order:2;padding:9px 16px;border-radius:99px;border:3px solid var(--line);font:inherit;background:var(--surface);color:var(--ink)}
+.hsearch:focus{outline:3px solid var(--orange);outline-offset:2px}
+#products{scroll-margin-top:110px}
+@media (max-width:700px){.hsearch{order:3;flex-basis:100%;max-width:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="strip"></div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">🛒 Santhamurthy Kirana Stores</a>
+    <input id="hq" class="hsearch" type="search" placeholder="🔍 Search rice, dal, shampoo…" aria-label="Search all products">
+    <nav>
+      <a href="#products">Products</a><a href="#offers">Offers</a><a href="#why">Why us</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Santhamurthy<br>Kirana Stores</h1>
+      <p>Fresh rice, dal, oils, spices, soaps and shampoos for the whole family, at honest prices and delivered to your door.</p>
+      <a class="btn" href="#products">Shop groceries</a>
+      <a class="btn green" href="#contact">Order on WhatsApp</a>
+    </div>
+    <div class="emoji" aria-hidden="true">🌾</div>
+  </div>
+
+  <section id="products">
+    <div class="wrap">
+      <h2 class="title">Our products</h2>
+      <p class="sub">Pick a category or search. Add items to your basket and send the list on WhatsApp.</p>
+      <div class="cats" id="cats"></div>
+      <div class="tools" style="margin-top:24px">
+        <input id="q" type="search" placeholder="Search rice, dal, shampoo…" aria-label="Search products">
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="offers" class="offers">
+    <div class="wrap">
+      <h2 class="title">This week’s offers</h2>
+      <p class="sub" style="color:#e8ffff">Prices are samples. Edit them in the code to match your shop.</p>
+      <div class="grid">
+        <div class="offer"><b>Save ₹50</b>On every 25 kg rice bag</div>
+        <div class="offer"><b>Buy 2, get 1 free</b>Select bath soaps</div>
+        <div class="offer"><b>Free delivery</b>On orders above ₹500 nearby</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <h2 class="title">Why shop with us</h2>
+      <p class="sub">Your neighbourhood store, with the convenience of ordering online.</p>
+      <div class="why">
+        <div><div class="i">🌱</div><h3>Fresh stock</h3>Fast-moving items, so nothing sits on the shelf.</div>
+        <div><div class="i">💰</div><h3>Fair prices</h3>MRP or lower, plus monthly bulk discounts.</div>
+        <div><div class="i">🚚</div><h3>Home delivery</h3>Same-day delivery in nearby colonies.</div>
+        <div><div class="i">🤝</div><h3>Trusted service</h3>Serving local families for many years.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="title">Visit or call us</h2>
+      <p class="sub">Replace the sample details below with your real ones.</p>
+      <div class="contact">
+        <div class="box"><h3>📍 Address</h3><p>Santhamurthy Kirana Stores<br>Surya Narayana Puram, Bhimavaram 2</p></div>
+        <div class="box"><h3>🕖 Timings</h3><p>Mon to Sun: 7:00 AM to 10:00 PM</p></div>
+        <div class="box"><h3>📞 Order now</h3><p>Phone: 91107 11217</p><a class="btn green" id="wa" href="#">Send order on WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Santhamurthy Kirana Stores. All rights reserved.</footer>
+
+<button id="cart" aria-expanded="false">🧺 Basket (<span id="cnt">0</span>)</button>
+<div id="panel" aria-live="polite"></div>
+
+<script>
+// ===== Edit these =====
+var PHONE = "919110711217";  // WhatsApp number with country code, no + or spaces
+var CATS = [
+  {id:"rice",  name:"Rice & grains", icon:"🍚", c:"#ffd75e"},
+  {id:"dal",   name:"Dals & pulses", icon:"🫘", c:"#ffb066"},
+  {id:"oil",   name:"Oils & spices", icon:"🌶️", c:"#ff8a8a"},
+  {id:"care",  name:"Shampoo & soaps", icon:"🧴", c:"#9ee3f0"},
+  {id:"home",  name:"Home care", icon:"🧼", c:"#b9f0c4"},
+  {id:"snack", name:"Snacks & biscuits", icon:"🍪", c:"#ffb3cf"},
+  {id:"dry", name:"Dry fruits", icon:"🥜", c:"#d9c2ff"},
+  {id:"bev", name:"Tea, coffee & drinks", icon:"☕", c:"#ffd0a8"},
+  {id:"pack", name:"Packaged food", icon:"🥫", c:"#c8f0a0"}
+];
+var ITEMS = [
+  {n:"Sona Masoori rice, 25 kg", cat:"rice", p:1350, i:"🍚"},
+  {n:"Basmati rice, 5 kg", cat:"rice", p:620, i:"🍚"},
+  {n:"Wheat atta, 10 kg", cat:"rice", p:420, i:"🌾"},
+  {n:"Toor dal, 1 kg", cat:"dal", p:165, i:"🫘"},
+  {n:"Moong dal, 1 kg", cat:"dal", p:130, i:"🫘"},
+  {n:"Chana dal, 1 kg", cat:"dal", p:110, i:"🫘"},
+  {n:"Sunflower oil, 1 L", cat:"oil", p:140, i:"🛢️"},
+  {n:"Red chilli powder, 200 g", cat:"oil", p:85, i:"🌶️"},
+  {n:"Turmeric powder, 100 g", cat:"oil", p:45, i:"🟡"},
+  {n:"Shampoo sachet pack (10)", cat:"care", p:35, i:"🧴"},
+  {n:"Anti-dandruff shampoo, 340 ml", cat:"care", p:310, i:"🧴"},
+  {n:"Bath soap, pack of 4", cat:"care", p:140, i:"🧼"},
+  {n:"Detergent powder, 1 kg", cat:"home", p:120, i:"🧺"},
+  {n:"Dishwash liquid, 500 ml", cat:"home", p:99, i:"🍽️"},
+  {n:"Tea powder, 500 g", cat:"snack", p:240, i:"🍵"},
+  {n:"Biscuits, family pack", cat:"snack", p:50, i:"🍪"},
+  {n:"Urad dal (minapappu), 1 kg", cat:"dal", p:150, i:"🫘"},
+  {n:"Masoor dal, 1 kg", cat:"dal", p:95, i:"🫘"},
+  {n:"Green moong whole, 1 kg", cat:"dal", p:125, i:"🫛"},
+  {n:"Kabuli chana, 1 kg", cat:"dal", p:140, i:"🫘"},
+  {n:"Black chana, 1 kg", cat:"dal", p:100, i:"🫘"},
+  {n:"Rajma, 1 kg", cat:"dal", p:160, i:"🫘"},
+  {n:"Cowpea (bobbarlu), 1 kg", cat:"dal", p:120, i:"🫘"},
+  {n:"Horse gram (ulavalu), 1 kg", cat:"dal", p:110, i:"🫘"},
+  {n:"Dried green peas, 1 kg", cat:"dal", p:105, i:"🫛"},
+  {n:"Roasted gram (putnalu), 500 g", cat:"dal", p:80, i:"🫘"},
+  {n:"Clinic Plus shampoo, 340 ml", cat:"care", p:225, i:"🧴"},
+  {n:"Sunsilk shampoo, 340 ml", cat:"care", p:240, i:"🧴"},
+  {n:"Head & Shoulders shampoo, 340 ml", cat:"care", p:320, i:"🧴"},
+  {n:"Dove shampoo, 340 ml", cat:"care", p:310, i:"🧴"},
+  {n:"Pantene shampoo, 340 ml", cat:"care", p:300, i:"🧴"},
+  {n:"Herbal shampoo, 180 ml", cat:"care", p:140, i:"🌿"},
+  {n:"Hair conditioner, 180 ml", cat:"care", p:175, i:"🧴"},
+  {n:"Coconut hair oil, 200 ml", cat:"care", p:95, i:"🥥"},
+  {n:"Shikakai shampoo sachets (10)", cat:"care", p:30, i:"🧴"},
+  {n:"Glucose biscuits, 800 g", cat:"snack", p:75, i:"🍪"},
+  {n:"Marie biscuits, 300 g", cat:"snack", p:45, i:"🍪"},
+  {n:"Cream biscuits, 100 g", cat:"snack", p:30, i:"🍪"},
+  {n:"Chocolate cream biscuits, 120 g", cat:"snack", p:40, i:"🍫"},
+  {n:"Butter cookies, 200 g", cat:"snack", p:60, i:"🧈"},
+  {n:"Salted crackers, 200 g", cat:"snack", p:35, i:"🥨"},
+  {n:"Rusk, 300 g", cat:"snack", p:55, i:"🍞"},
+  {n:"Potato chips, 90 g", cat:"snack", p:30, i:"🥔"},
+  {n:"Mixture namkeen, 400 g", cat:"snack", p:90, i:"🥣"},
+  {n:"Bhujia sev, 400 g", cat:"snack", p:95, i:"🥣"},
+  {n:"Murukku, 250 g", cat:"snack", p:70, i:"🥨"},
+  {n:"Peanut chikki, 200 g", cat:"snack", p:50, i:"🥜"},
+  {n:"Instant noodles, pack of 4", cat:"snack", p:60, i:"🍜"},
+  {n:"Cashew nuts, 250 g", cat:"dry", p:260, i:"🥜"},
+  {n:"Almonds, 250 g", cat:"dry", p:240, i:"🌰"},
+  {n:"Raisins, 250 g", cat:"dry", p:110, i:"🍇"},
+  {n:"Pistachios, 200 g", cat:"dry", p:300, i:"🥜"},
+  {n:"Walnuts, 250 g", cat:"dry", p:280, i:"🌰"},
+  {n:"Dates, 500 g", cat:"dry", p:150, i:"🌴"},
+  {n:"Dried figs (anjeer), 250 g", cat:"dry", p:260, i:"🟣"},
+  {n:"Dried apricots, 250 g", cat:"dry", p:200, i:"🍑"},
+  {n:"Makhana (fox nuts), 100 g", cat:"dry", p:120, i:"⚪"},
+  {n:"Peanuts, 500 g", cat:"dry", p:75, i:"🥜"},
+  {n:"Dry coconut (copra), 250 g", cat:"dry", p:90, i:"🥥"},
+  {n:"Mixed dry fruits, 250 g", cat:"dry", p:250, i:"🥜"},
+  {n:"Chia seeds, 200 g", cat:"dry", p:120, i:"🌱"},
+  {n:"Flax seeds, 200 g", cat:"dry", p:70, i:"🌱"},
+  {n:"Idli rice, 5 kg", cat:"rice", p:260, i:"🍚"},
+  {n:"Brown rice, 1 kg", cat:"rice", p:90, i:"🍚"},
+  {n:"Poha (flattened rice), 500 g", cat:"rice", p:48, i:"🍚"},
+  {n:"Rava (sooji), 1 kg", cat:"rice", p:58, i:"🌾"},
+  {n:"Maida, 1 kg", cat:"rice", p:50, i:"🌾"},
+  {n:"Besan (gram flour), 500 g", cat:"rice", p:70, i:"🌾"},
+  {n:"Ragi flour, 1 kg", cat:"rice", p:70, i:"🌾"},
+  {n:"Jowar, 1 kg", cat:"rice", p:75, i:"🌾"},
+  {n:"Foxtail millet (korralu), 1 kg", cat:"rice", p:95, i:"🌾"},
+  {n:"Vermicelli, 400 g", cat:"rice", p:45, i:"🍝"},
+  {n:"Oats, 1 kg", cat:"rice", p:170, i:"🥣"},
+  {n:"Groundnut oil, 1 L", cat:"oil", p:190, i:"🛢️"},
+  {n:"Coconut oil, 500 ml", cat:"oil", p:150, i:"🥥"},
+  {n:"Rice bran oil, 1 L", cat:"oil", p:150, i:"🛢️"},
+  {n:"Ghee, 500 ml", cat:"oil", p:340, i:"🧈"},
+  {n:"Coriander powder, 200 g", cat:"oil", p:60, i:"🌿"},
+  {n:"Garam masala, 100 g", cat:"oil", p:80, i:"🌶️"},
+  {n:"Cumin (jeera), 100 g", cat:"oil", p:55, i:"🌿"},
+  {n:"Mustard seeds, 200 g", cat:"oil", p:30, i:"🟤"},
+  {n:"Dry red chillies, 250 g", cat:"oil", p:90, i:"🌶️"},
+  {n:"Cardamom (elaichi), 50 g", cat:"oil", p:150, i:"🌿"},
+  {n:"Cloves and cinnamon pack", cat:"oil", p:70, i:"🌿"},
+  {n:"Pepper, 100 g", cat:"oil", p:85, i:"⚫"},
+  {n:"Tamarind, 500 g", cat:"oil", p:90, i:"🟤"},
+  {n:"Salt, 1 kg", cat:"oil", p:25, i:"🧂"},
+  {n:"Sugar, 1 kg", cat:"oil", p:48, i:"🍬"},
+  {n:"Jaggery, 1 kg", cat:"oil", p:70, i:"🟫"},
+  {n:"Tea powder, 250 g", cat:"bev", p:130, i:"🍵"},
+  {n:"Green tea, 25 bags", cat:"bev", p:110, i:"🍵"},
+  {n:"Coffee powder, 200 g", cat:"bev", p:210, i:"☕"},
+  {n:"Instant coffee, 100 g", cat:"bev", p:290, i:"☕"},
+  {n:"Health drink powder, 500 g", cat:"bev", p:260, i:"🥛"},
+  {n:"Fruit juice, 1 L", cat:"bev", p:110, i:"🧃"},
+  {n:"Soft drink, 2 L", cat:"bev", p:95, i:"🥤"},
+  {n:"Drinking water, 1 L (pack of 12)", cat:"bev", p:180, i:"💧"},
+  {n:"Jam, 500 g", cat:"pack", p:150, i:"🍓"},
+  {n:"Tomato ketchup, 500 g", cat:"pack", p:120, i:"🍅"},
+  {n:"Peanut butter, 400 g", cat:"pack", p:190, i:"🥜"},
+  {n:"Cornflakes, 500 g", cat:"pack", p:200, i:"🥣"},
+  {n:"Honey, 250 g", cat:"pack", p:130, i:"🍯"},
+  {n:"Mango pickle, 500 g", cat:"pack", p:140, i:"🥭"},
+  {n:"Papad, 200 g", cat:"pack", p:55, i:"🫓"},
+  {n:"Ready-mix idli/dosa batter powder, 500 g", cat:"pack", p:80, i:"🥞"},
+  {n:"Baking soda, 100 g", cat:"pack", p:20, i:"🧂"},
+  {n:"Bathing soap, pack of 4", cat:"care", p:140, i:"🧼"},
+  {n:"Hand wash, 250 ml", cat:"care", p:99, i:"🧴"},
+  {n:"Toothpaste, 150 g", cat:"care", p:95, i:"🪥"},
+  {n:"Toothbrush, pack of 2", cat:"care", p:60, i:"🪥"},
+  {n:"Face wash, 100 ml", cat:"care", p:150, i:"🧼"},
+  {n:"Body lotion, 200 ml", cat:"care", p:180, i:"🧴"},
+  {n:"Talcum powder, 200 g", cat:"care", p:110, i:"🌸"},
+  {n:"Deodorant, 150 ml", cat:"care", p:190, i:"🧴"},
+  {n:"Shaving cream and razor set", cat:"care", p:120, i:"🪒"},
+  {n:"Sanitary pads, pack of 15", cat:"care", p:90, i:"🌸"},
+  {n:"Kids shampoo, 200 ml", cat:"care", p:160, i:"🧸"},
+  {n:"Floor cleaner, 1 L", cat:"home", p:190, i:"🧹"},
+  {n:"Toilet cleaner, 500 ml", cat:"home", p:90, i:"🚽"},
+  {n:"Detergent bar, pack of 3", cat:"home", p:60, i:"🧺"},
+  {n:"Liquid detergent, 1 L", cat:"home", p:210, i:"🧺"},
+  {n:"Dishwash bar, 3 pcs", cat:"home", p:45, i:"🍽️"},
+  {n:"Garbage bags, pack of 30", cat:"home", p:90, i:"🛍️"},
+  {n:"Tissue paper rolls, pack of 4", cat:"home", p:120, i:"🧻"},
+  {n:"Mosquito repellent refill", cat:"home", p:80, i:"🦟"},
+  {n:"Agarbatti (incense) pack", cat:"home", p:40, i:"🪔"},
+  {n:"Matchbox, pack of 10", cat:"home", p:20, i:"🔥"},
+  {n:"Digestive biscuits, 250 g", cat:"snack", p:75, i:"🍪"},
+  {n:"Chocolate cookies, 150 g", cat:"snack", p:60, i:"🍫"},
+  {n:"Bread, 400 g", cat:"snack", p:45, i:"🍞"},
+  {n:"Popcorn, 100 g", cat:"snack", p:40, i:"🍿"},
+  {n:"Chocolates assorted pack", cat:"snack", p:120, i:"🍫"},
+  {n:"Instant noodles, pack of 4", cat:"snack", p:56, i:"🍜"}
+];
+// ======================
+var cart = {}, active = "all", $ = function(s){return document.querySelector(s)};
+var colour = {}; CATS.forEach(function(c){colour[c.id]=c.c});
+
+function renderCats(){
+  var h = '<div class="cat'+(active==="all"?' active':'')+'" data-id="all" style="--c:#c9b6ff" tabindex="0" role="button"><span>🛍️</span>All items</div>';
+  CATS.forEach(function(c){h += '<div class="cat'+(active===c.id?' active':'')+'" data-id="'+c.id+'" style="--c:'+c.c+'" tabindex="0" role="button"><span>'+c.icon+'</span>'+c.name+'</div>'});
+  $("#cats").innerHTML = h;
+}
+function renderGrid(){
+  var q = $("#q").value.trim().toLowerCase(), h = "";
+  ITEMS.forEach(function(it,idx){
+    if((active==="all"||it.cat===active) && it.n.toLowerCase().indexOf(q)>-1){
+      var cn = CATS.filter(function(c){return c.id===it.cat})[0].name;
+      h += '<div class="card"><div class="pic" style="--c:'+colour[it.cat]+'">'+it.i+'</div><div class="body"><span class="tag">'+cn+'</span><h3>'+it.n+'</h3><div class="price">₹'+it.p+'</div><button class="btn" data-add="'+idx+'">Add to basket</button></div></div>';
+    }
+  });
+  $("#grid").innerHTML = h || "<p>No items found. Try another word.</p>";
+}
+function renderCart(){
+  var keys = Object.keys(cart), total = 0, count = 0, h = "<h3>Your basket</h3>";
+  keys.forEach(function(k){
+    var it = ITEMS[k], q = cart[k]; total += it.p*q; count += q;
+    h += '<div class="row"><span>'+it.n+' × '+q+'</span><span>₹'+it.p*q+' <button data-rm="'+k+'" aria-label="Remove one">−</button></span></div>';
+  });
+  $("#cnt").textContent = count;
+  if(!keys.length){h += "<p>Your basket is empty. Add something tasty.</p>"}
+  else{
+    var msg = "Hello Santhamurthy Kirana Stores, I would like to order:\n" + keys.map(function(k){return "• "+ITEMS[k].n+" × "+cart[k]}).join("\n") + "\nTotal: ₹"+total;
+    h += '<p><b>Total: ₹'+total+'</b></p><a class="btn green" target="_blank" rel="noopener" href="https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg)+'">Send order on WhatsApp</a>';
+  }
+  $("#panel").innerHTML = h;
+}
+document.addEventListener("click", function(e){
+  var t = e.target, c = t.closest(".cat");
+  if(c){active = c.dataset.id; renderCats(); renderGrid(); return}
+  if(t.dataset.add){cart[t.dataset.add] = (cart[t.dataset.add]||0)+1; renderCart(); return}
+  if(t.dataset.rm){if(--cart[t.dataset.rm]<=0) delete cart[t.dataset.rm]; renderCart(); return}
+  if(t.closest("#cart")){var o = $("#panel").classList.toggle("open"); $("#cart").setAttribute("aria-expanded",o)}
+});
+document.addEventListener("keydown", function(e){
+  if((e.key==="Enter"||e.key===" ") && e.target.classList.contains("cat")){e.preventDefault(); e.target.click()}
+});
+$("#q").addEventListener("input", function(){$("#hq").value = this.value; renderGrid()});
+$("#hq").addEventListener("input", function(){
+  $("#q").value = this.value; active = "all"; renderCats(); renderGrid();
+  var top = $("#products").getBoundingClientRect().top;
+  if(top > window.innerHeight*0.6 || top < -400){$("#products").scrollIntoView()}
+});
+$("#wa").href = "https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hello Santhamurthy Kirana Stores, I would like to place an order.");
+$("#wa").target = "_blank";
+renderCats(); renderGrid(); renderCart();
+</script>
+</body>
+</html>
